@@ -5,7 +5,7 @@ Projeto de extensão da disciplina de Desenvolvimento Web 2 (2026.2).
 
 A ideia é ajudar a escola a organizar a parte de saúde dos alunos. Hoje esse tipo de informação costuma ficar em papel ou na cabeça de quem atende, então fizemos um sistema onde a equipe cadastra o aluno, anota alergias e condições de saúde, registra os atendimentos que acontecem na escola e guarda as vacinas. O site também tem uma parte aberta com dicas de saúde, que qualquer pessoa pode ler.
 
-- Site no ar: http://localhost:3000/
+- Site no ar: https://saude-escolar.onrender.com/
 - Grupo: Brenda Marques Bueno, Tatiane Gonçalves Kiill e Simone Soares Castro Bezerra
 
 ## O que usamos
