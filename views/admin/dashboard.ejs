@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<h1>Painel</h1>
+<div class="indicadores">
+  <div class="indicador"><strong><%= alunos.total %></strong>alunos cadastrados</div>
+  <div class="indicador destaque"><strong><%= alunos.comAlergias %></strong>alunos com alergias</div>
+  <div class="indicador"><strong><%= alunos.comCondicoes %></strong>com condições crônicas</div>
+  <div class="indicador"><strong><%= ocorrenciasMes %></strong>ocorrências neste mês</div>
+  <div class="indicador"><strong><%= vacinas %></strong>vacinas registradas</div>
+  <div class="indicador destaque"><strong><%= semVacina %></strong>alunos sem vacina registrada</div>
+</div>
+
+<div class="barra">
+  <h2 style="margin:0">Últimas ocorrências</h2>
+  <a class="btn" href="/admin/ocorrencias/novo">Nova ocorrência</a>
+</div>
+<% if (recentes.length === 0) { %>
+  <p class="vazio">Nenhuma ocorrência registrada ainda.</p>
+<% } else { %>
+  <div class="rolagem">
+    <table>
+      <thead><tr><th>Quando</th><th>Aluno</th><th>O que aconteceu</th><th>Encaminhamento</th></tr></thead>
+      <tbody>
+      <% recentes.forEach(function (o) { %>
+        <tr>
+          <td><%= fmtDataHora(o.data_hora) %></td>
+          <td><a href="/admin/alunos/<%= o.aluno_id %>"><%= o.aluno_nome %></a></td>
+          <td><%= o.descricao %></td>
+          <td><%= o.encaminhamento || '—' %></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

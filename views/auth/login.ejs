@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<h1>Entrar</h1>
+<%- include('../partials/erros') %>
+<form class="formulario" action="/login" method="post">
+  <label for="email">E-mail</label>
+  <input id="email" type="email" name="email" value="<%= dados.email || '' %>" required autofocus>
+  <label for="senha">Senha</label>
+  <input id="senha" type="password" name="senha" required>
+  <div class="botoes">
+    <button class="btn" type="submit">Entrar</button>
+    <a class="btn sec" href="/cadastro">Criar conta</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

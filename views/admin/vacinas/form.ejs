@@ -1,0 +1,33 @@
+<%- include('../../partials/header') %>
+<h1><%= titulo %></h1>
+<%- include('../../partials/erros') %>
+<% if (alunos.length === 0) { %>
+  <p class="msg aviso">Cadastre pelo menos um aluno antes de registrar uma vacina. <a href="/admin/alunos/novo">Cadastrar aluno</a></p>
+<% } else { %>
+<form class="formulario" action="<%= acao %>" method="post">
+  <label for="aluno_id">Aluno</label>
+  <select id="aluno_id" name="aluno_id" required>
+    <option value="">Escolha o aluno</option>
+    <% alunos.forEach(function (a) { %>
+      <option value="<%= a.id %>" <%= String(vacina.aluno_id) === String(a.id) ? 'selected' : '' %>><%= a.nome %> (<%= a.turma || 'sem turma' %>)</option>
+    <% }) %>
+  </select>
+  <label for="nome_vacina">Nome da vacina</label>
+  <input id="nome_vacina" name="nome_vacina" value="<%= vacina.nome_vacina || '' %>" placeholder="Ex.: Tríplice viral" required>
+  <div class="duas">
+    <div>
+      <label for="dose">Dose</label>
+      <input id="dose" name="dose" value="<%= vacina.dose || '' %>" placeholder="Ex.: 1ª dose, reforço">
+    </div>
+    <div>
+      <label for="data_aplicacao">Data de aplicação</label>
+      <input id="data_aplicacao" type="date" name="data_aplicacao" value="<%= vacina.data_aplicacao ? String(vacina.data_aplicacao).slice(0, 10) : '' %>" required>
+    </div>
+  </div>
+  <div class="botoes">
+    <button class="btn" type="submit">Salvar vacina</button>
+    <a class="btn sec" href="/admin/vacinas">Cancelar</a>
+  </div>
+</form>
+<% } %>
+<%- include('../../partials/footer') %>

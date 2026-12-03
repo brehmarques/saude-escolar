@@ -1,0 +1,6 @@
+<% if (erros && erros.length) { %>
+  <div class="msg erro" role="alert">
+    <strong>Confira os campos abaixo:</strong>
+    <ul><% erros.forEach(function (e) { %><li><%= e %></li><% }) %></ul>
+  </div>
+<% } %>

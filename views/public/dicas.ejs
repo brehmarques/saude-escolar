@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<h1>Dicas de saúde</h1>
+<div class="filtros" role="navigation" aria-label="Filtrar por categoria">
+  <a href="/dicas" class="<%= categoriaAtual ? '' : 'ativo' %>">Todas</a>
+  <% categorias.forEach(function (c) { %>
+    <a href="/dicas?categoria=<%= encodeURIComponent(c) %>" class="<%= categoriaAtual === c ? 'ativo' : '' %>"><%= c %></a>
+  <% }) %>
+</div>
+<% if (dicas.length === 0) { %>
+  <p class="meta">Nenhuma dica encontrada nessa categoria.</p>
+<% } else { %>
+  <div class="grade">
+    <% dicas.forEach(function (d) { %>
+      <article class="cartao">
+        <span class="etiqueta"><%= d.categoria %></span>
+        <h3><a href="/dicas/<%= d.id %>"><%= d.titulo %></a></h3>
+        <p class="meta"><%= d.conteudo.length > 130 ? d.conteudo.slice(0, 130) + '…' : d.conteudo %></p>
+        <p class="meta">Publicada em <%= fmtData(d.publicado_em) %></p>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,27 @@
+<%- include('../../partials/header') %>
+<h1><%= titulo %></h1>
+<%- include('../../partials/erros') %>
+<% if (alunos.length === 0) { %>
+  <p class="msg aviso">Cadastre pelo menos um aluno antes de registrar uma ocorrência. <a href="/admin/alunos/novo">Cadastrar aluno</a></p>
+<% } else { %>
+<form class="formulario" action="<%= acao %>" method="post">
+  <label for="aluno_id">Aluno</label>
+  <select id="aluno_id" name="aluno_id" required>
+    <option value="">Escolha o aluno</option>
+    <% alunos.forEach(function (a) { %>
+      <option value="<%= a.id %>" <%= String(ocorrencia.aluno_id) === String(a.id) ? 'selected' : '' %>><%= a.nome %> (<%= a.turma || 'sem turma' %>)</option>
+    <% }) %>
+  </select>
+  <label for="data_hora">Data e hora do atendimento</label>
+  <input id="data_hora" type="datetime-local" name="data_hora" value="<%= paraInputDataHora(ocorrencia.data_hora) %>" required>
+  <label for="descricao">O que aconteceu</label>
+  <textarea id="descricao" name="descricao" required><%= ocorrencia.descricao || '' %></textarea>
+  <label for="encaminhamento">Encaminhamento <small>(ex.: avisou a família, levou à UBS)</small></label>
+  <input id="encaminhamento" name="encaminhamento" value="<%= ocorrencia.encaminhamento || '' %>">
+  <div class="botoes">
+    <button class="btn" type="submit">Salvar ocorrência</button>
+    <a class="btn sec" href="/admin/ocorrencias">Cancelar</a>
+  </div>
+</form>
+<% } %>
+<%- include('../../partials/footer') %>

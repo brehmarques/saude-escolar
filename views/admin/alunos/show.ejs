@@ -1,0 +1,69 @@
+<%- include('../../partials/header') %>
+<p><a href="/admin/alunos">← Todos os alunos</a></p>
+<div class="barra">
+  <h1><%= aluno.nome %></h1>
+  <div>
+    <a class="btn sec" href="/admin/alunos/<%= aluno.id %>/editar">Editar</a>
+    <form action="/admin/alunos/<%= aluno.id %>/excluir" method="post" style="display:inline" onsubmit="return confirm('Excluir este aluno e todos os seus registros de saúde?');">
+      <button class="btn perigo" type="submit">Excluir</button>
+    </form>
+  </div>
+</div>
+
+<div class="cartao ficha">
+  <dl>
+    <dt>Matrícula</dt><dd><%= aluno.matricula %></dd>
+    <dt>Turma</dt><dd><%= aluno.turma || '—' %></dd>
+    <dt>Nascimento</dt><dd><%= fmtData(aluno.data_nascimento) %></dd>
+    <dt>Tipo sanguíneo</dt><dd><%= aluno.tipo_sanguineo || 'Não informado' %></dd>
+    <dt>Alergias</dt><dd><% if (aluno.alergias) { %><span class="alerta-texto"><%= aluno.alergias %></span><% } else { %>Nenhuma informada<% } %></dd>
+    <dt>Condições crônicas</dt><dd><%= aluno.condicoes_cronicas || 'Nenhuma informada' %></dd>
+    <dt>Medicamentos</dt><dd><%= aluno.medicamentos || 'Nenhum informado' %></dd>
+    <dt>Contato de emergência</dt><dd><%= aluno.contato_emergencia || '—' %><%= aluno.telefone_emergencia ? ' · ' + aluno.telefone_emergencia : '' %></dd>
+  </dl>
+</div>
+
+<section class="bloco">
+  <div class="barra">
+    <h2 style="margin:0">Ocorrências</h2>
+    <a class="btn sec peq" href="/admin/ocorrencias/novo?aluno_id=<%= aluno.id %>">Nova ocorrência</a>
+  </div>
+  <% if (ocorrencias.length === 0) { %>
+    <p class="vazio">Nenhuma ocorrência registrada para este aluno.</p>
+  <% } else { %>
+    <div class="rolagem"><table>
+      <thead><tr><th>Quando</th><th>O que aconteceu</th><th>Encaminhamento</th><th></th></tr></thead>
+      <tbody>
+      <% ocorrencias.forEach(function (o) { %>
+        <tr>
+          <td><%= fmtDataHora(o.data_hora) %></td><td><%= o.descricao %></td><td><%= o.encaminhamento || '—' %></td>
+          <td class="acoes"><a class="btn sec peq" href="/admin/ocorrencias/<%= o.id %>/editar">Editar</a></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table></div>
+  <% } %>
+</section>
+
+<section class="bloco">
+  <div class="barra">
+    <h2 style="margin:0">Vacinas</h2>
+    <a class="btn sec peq" href="/admin/vacinas/novo?aluno_id=<%= aluno.id %>">Registrar vacina</a>
+  </div>
+  <% if (vacinas.length === 0) { %>
+    <p class="vazio">Nenhuma vacina registrada para este aluno.</p>
+  <% } else { %>
+    <div class="rolagem"><table>
+      <thead><tr><th>Vacina</th><th>Dose</th><th>Aplicada em</th><th></th></tr></thead>
+      <tbody>
+      <% vacinas.forEach(function (v) { %>
+        <tr>
+          <td><%= v.nome_vacina %></td><td><%= v.dose || '—' %></td><td><%= fmtData(v.data_aplicacao) %></td>
+          <td class="acoes"><a class="btn sec peq" href="/admin/vacinas/<%= v.id %>/editar">Editar</a></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table></div>
+  <% } %>
+</section>
+<%- include('../../partials/footer') %>

@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+<section class="hero">
+  <h1>A saúde do aluno também se cuida na escola.</h1>
+  <p>O SaúdeEscolar ajuda a equipe da escola a registrar atendimentos, vacinas e informações de saúde dos estudantes, e traz dicas simples para alunos e famílias.</p>
+  <div class="acoes">
+    <a class="btn" href="/dicas">Ver dicas de saúde</a>
+    <% if (usuario) { %>
+      <a class="btn sec" href="/admin">Abrir área da escola</a>
+    <% } else { %>
+      <a class="btn sec" href="/login">Sou da equipe da escola</a>
+    <% } %>
+  </div>
+</section>
+
+<div class="faixa">
+  <p><strong>Privacidade:</strong> as informações de saúde dos alunos só aparecem para a equipe autorizada, depois do login.</p>
+</div>
+
+<h2>Dicas recentes</h2>
+<% if (dicas.length === 0) { %>
+  <p class="meta">Ainda não há dicas publicadas.</p>
+<% } else { %>
+  <div class="grade">
+    <% dicas.forEach(function (d) { %>
+      <article class="cartao">
+        <span class="etiqueta"><%= d.categoria %></span>
+        <h3><a href="/dicas/<%= d.id %>"><%= d.titulo %></a></h3>
+        <p class="meta"><%= d.conteudo.length > 110 ? d.conteudo.slice(0, 110) + '…' : d.conteudo %></p>
+      </article>
+    <% }) %>
+  </div>
+  <p><a href="/dicas">Ver todas as dicas</a></p>
+<% } %>
+<%- include('../partials/footer') %>

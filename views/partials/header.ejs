@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titulo %> · SaúdeEscolar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <div class="topo">
+    <div class="container">
+      <a class="marca" href="/">SaúdeEscolar</a>
+      <nav aria-label="Principal">
+        <a href="/" class="<%= caminho === '/' ? 'ativo' : '' %>">Início</a>
+        <a href="/dicas" class="<%= caminho.startsWith('/dicas') ? 'ativo' : '' %>">Dicas de saúde</a>
+        <% if (usuario) { %>
+          <a href="/admin" class="<%= caminho.startsWith('/admin') ? 'ativo' : '' %>">Área da escola</a>
+          <form action="/logout" method="post" style="display:inline"><button type="submit">Sair (<%= usuario.nome.split(' ')[0] %>)</button></form>
+        <% } else { %>
+          <a href="/login" class="<%= caminho === '/login' ? 'ativo' : '' %>">Entrar</a>
+          <a href="/cadastro" class="<%= caminho === '/cadastro' ? 'ativo' : '' %>">Criar conta</a>
+        <% } %>
+      </nav>
+    </div>
+  </div>
+  <% if (usuario && caminho.startsWith('/admin')) { %>
+  <div class="subtopo">
+    <div class="container">
+      <nav aria-label="Área da escola">
+        <a href="/admin" class="<%= caminho === '/admin' || caminho === '/admin/' ? 'ativo' : '' %>">Painel</a>
+        <a href="/admin/alunos" class="<%= caminho.startsWith('/admin/alunos') ? 'ativo' : '' %>">Alunos</a>
+        <a href="/admin/ocorrencias" class="<%= caminho.startsWith('/admin/ocorrencias') ? 'ativo' : '' %>">Ocorrências</a>
+        <a href="/admin/vacinas" class="<%= caminho.startsWith('/admin/vacinas') ? 'ativo' : '' %>">Vacinas</a>
+        <a href="/admin/dicas" class="<%= caminho.startsWith('/admin/dicas') ? 'ativo' : '' %>">Dicas do site</a>
+      </nav>
+    </div>
+  </div>
+  <% } %>
+</header>
+<main class="container">
+<% if (flash) { %>
+  <div class="msg <%= flash.tipo %>" role="status"><%= flash.texto %></div>
+<% } %>

@@ -1,0 +1,29 @@
+<%- include('../../partials/header') %>
+<div class="barra">
+  <h1>Dicas do site</h1>
+  <a class="btn" href="/admin/dicas/novo">Nova dica</a>
+</div>
+<p class="meta">As dicas abaixo aparecem na página pública, para qualquer visitante.</p>
+<% if (dicas.length === 0) { %>
+  <p class="vazio">Nenhuma dica publicada ainda.</p>
+<% } else { %>
+  <div class="rolagem"><table>
+    <thead><tr><th>Título</th><th>Categoria</th><th>Publicada em</th><th>Ações</th></tr></thead>
+    <tbody>
+    <% dicas.forEach(function (d) { %>
+      <tr>
+        <td><a href="/dicas/<%= d.id %>"><%= d.titulo %></a></td>
+        <td><%= d.categoria %></td>
+        <td><%= fmtData(d.publicado_em) %></td>
+        <td class="acoes">
+          <a class="btn sec peq" href="/admin/dicas/<%= d.id %>/editar">Editar</a>
+          <form action="/admin/dicas/<%= d.id %>/excluir" method="post" onsubmit="return confirm('Excluir esta dica do site?');">
+            <button class="btn perigo peq" type="submit">Excluir</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+<% } %>
+<%- include('../../partials/footer') %>

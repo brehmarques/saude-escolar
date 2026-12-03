@@ -1,0 +1,29 @@
+<%- include('../../partials/header') %>
+<div class="barra">
+  <h1>Ocorrências</h1>
+  <a class="btn" href="/admin/ocorrencias/novo">Nova ocorrência</a>
+</div>
+<% if (ocorrencias.length === 0) { %>
+  <p class="vazio">Nenhuma ocorrência registrada ainda.</p>
+<% } else { %>
+  <div class="rolagem"><table>
+    <thead><tr><th>Quando</th><th>Aluno</th><th>O que aconteceu</th><th>Encaminhamento</th><th>Ações</th></tr></thead>
+    <tbody>
+    <% ocorrencias.forEach(function (o) { %>
+      <tr>
+        <td><%= fmtDataHora(o.data_hora) %></td>
+        <td><a href="/admin/alunos/<%= o.aluno_id %>"><%= o.aluno_nome %></a></td>
+        <td><%= o.descricao %></td>
+        <td><%= o.encaminhamento || '—' %></td>
+        <td class="acoes">
+          <a class="btn sec peq" href="/admin/ocorrencias/<%= o.id %>/editar">Editar</a>
+          <form action="/admin/ocorrencias/<%= o.id %>/excluir" method="post" onsubmit="return confirm('Excluir esta ocorrência?');">
+            <button class="btn perigo peq" type="submit">Excluir</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+<% } %>
+<%- include('../../partials/footer') %>

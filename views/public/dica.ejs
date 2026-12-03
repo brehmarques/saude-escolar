@@ -1,0 +1,9 @@
+<%- include('../partials/header') %>
+<p><a href="/dicas">← Todas as dicas</a></p>
+<article>
+  <span class="etiqueta"><%= dica.categoria %></span>
+  <h1><%= dica.titulo %></h1>
+  <p class="meta">Publicada em <%= fmtData(dica.publicado_em) %></p>
+  <p class="texto-longo"><%= dica.conteudo %></p>
+</article>
+<%- include('../partials/footer') %>

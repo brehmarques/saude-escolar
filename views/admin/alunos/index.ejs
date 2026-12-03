@@ -1,0 +1,36 @@
+<%- include('../../partials/header') %>
+<div class="barra">
+  <h1>Alunos</h1>
+  <a class="btn" href="/admin/alunos/novo">Cadastrar aluno</a>
+</div>
+<form class="busca" action="/admin/alunos" method="get" style="margin-bottom:1rem">
+  <input type="search" name="busca" value="<%= busca %>" placeholder="Buscar por nome, matrícula ou turma" aria-label="Buscar aluno">
+  <button class="btn sec" type="submit">Buscar</button>
+  <% if (busca) { %><a class="btn sec" href="/admin/alunos">Limpar</a><% } %>
+</form>
+<% if (alunos.length === 0) { %>
+  <p class="vazio"><%= busca ? 'Nenhum aluno encontrado para essa busca.' : 'Nenhum aluno cadastrado ainda. Comece cadastrando o primeiro.' %></p>
+<% } else { %>
+  <div class="rolagem">
+    <table>
+      <thead><tr><th>Nome</th><th>Matrícula</th><th>Turma</th><th>Alergias</th><th>Ações</th></tr></thead>
+      <tbody>
+      <% alunos.forEach(function (a) { %>
+        <tr>
+          <td><a href="/admin/alunos/<%= a.id %>"><%= a.nome %></a></td>
+          <td><%= a.matricula %></td>
+          <td><%= a.turma || '—' %></td>
+          <td><% if (a.alergias) { %><span class="alerta-texto">Sim</span><% } else { %>Não<% } %></td>
+          <td class="acoes">
+            <a class="btn sec peq" href="/admin/alunos/<%= a.id %>/editar">Editar</a>
+            <form action="/admin/alunos/<%= a.id %>/excluir" method="post" onsubmit="return confirm('Excluir este aluno e todos os seus registros de saúde?');">
+              <button class="btn perigo peq" type="submit">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('../../partials/footer') %>

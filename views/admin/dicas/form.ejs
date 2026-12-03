@@ -1,0 +1,16 @@
+<%- include('../../partials/header') %>
+<h1><%= titulo %></h1>
+<%- include('../../partials/erros') %>
+<form class="formulario" action="<%= acao %>" method="post">
+  <label for="titulo">Título</label>
+  <input id="titulo" name="titulo" value="<%= dica.titulo || '' %>" required>
+  <label for="categoria">Categoria <small>(Higiene, Alimentação, Vacinação, Bem-estar…)</small></label>
+  <input id="categoria" name="categoria" value="<%= dica.categoria || '' %>" required>
+  <label for="conteudo">Conteúdo</label>
+  <textarea id="conteudo" name="conteudo" style="min-height:10rem" required><%= dica.conteudo || '' %></textarea>
+  <div class="botoes">
+    <button class="btn" type="submit">Publicar dica</button>
+    <a class="btn sec" href="/admin/dicas">Cancelar</a>
+  </div>
+</form>
+<%- include('../../partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('../../partials/header') %>
+<div class="barra">
+  <h1>Vacinas</h1>
+  <a class="btn" href="/admin/vacinas/novo">Registrar vacina</a>
+</div>
+<% if (vacinas.length === 0) { %>
+  <p class="vazio">Nenhuma vacina registrada ainda.</p>
+<% } else { %>
+  <div class="rolagem"><table>
+    <thead><tr><th>Aluno</th><th>Vacina</th><th>Dose</th><th>Aplicada em</th><th>Ações</th></tr></thead>
+    <tbody>
+    <% vacinas.forEach(function (v) { %>
+      <tr>
+        <td><a href="/admin/alunos/<%= v.aluno_id %>"><%= v.aluno_nome %></a></td>
+        <td><%= v.nome_vacina %></td>
+        <td><%= v.dose || '—' %></td>
+        <td><%= fmtData(v.data_aplicacao) %></td>
+        <td class="acoes">
+          <a class="btn sec peq" href="/admin/vacinas/<%= v.id %>/editar">Editar</a>
+          <form action="/admin/vacinas/<%= v.id %>/excluir" method="post" onsubmit="return confirm('Excluir este registro de vacina?');">
+            <button class="btn perigo peq" type="submit">Excluir</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+<% } %>
+<%- include('../../partials/footer') %>
